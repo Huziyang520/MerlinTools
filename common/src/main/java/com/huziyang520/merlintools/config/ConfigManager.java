@@ -18,6 +18,8 @@ public final class ConfigManager {
     private static volatile ConfigBackend serverBackend;
     private static volatile ClientConfig client;
     private static volatile ServerConfig server;
+    private static volatile boolean clientSettled = true;
+    private static volatile boolean serverSettled = true;
     private static volatile List<ContentError> errors = List.of();
 
     static {
@@ -61,8 +63,12 @@ public final class ConfigManager {
     }
 
     public static synchronized void reload() {
+        ConfigBackend clientSource = clientBackend;
+        ConfigBackend serverSource = serverBackend;
         client = ClientConfig.load(clientView());
         server = ServerConfig.load(serverView());
+        clientSettled = clientSource == null || clientSource.ready();
+        serverSettled = serverSource == null || serverSource.ready();
         List<ContentError> collected = new ArrayList<>(client.errors());
         collected.addAll(server.errors());
         errors = List.copyOf(collected);
@@ -95,10 +101,13 @@ public final class ConfigManager {
     }
 
     private static void importLegacy(ConfigBackend backend, Path path, String defaults, Map<String, String> remap) {
-        if (!Files.isRegularFile(path)) {
+        if (!Files.isRegularFile(path) || !backend.ready()) {
             return;
         }
         TomlFile legacy = TomlFile.read(path, defaults);
+        if (legacy.values().equals(TomlFile.valuesOf(defaults))) {
+            return;
+        }
         Map<String, String> values = new LinkedHashMap<>();
         for (Map.Entry<String, String> entry : legacy.values().entrySet()) {
             values.put(remap.getOrDefault(entry.getKey(), entry.getKey()), entry.getValue());
@@ -125,11 +134,24 @@ public final class ConfigManager {
                 carried, path.getFileName(), backend.name(), imported.getFileName());
     }
 
+    private static void settle() {
+        ConfigBackend clientSource = clientBackend;
+        if (!clientSettled && clientSource != null && clientSource.ready()) {
+            reload();
+        }
+        ConfigBackend serverSource = serverBackend;
+        if (!serverSettled && serverSource != null && serverSource.ready()) {
+            reload();
+        }
+    }
+
     public static ClientConfig client() {
+        settle();
         return client;
     }
 
     public static ServerConfig server() {
+        settle();
         return server;
     }
 

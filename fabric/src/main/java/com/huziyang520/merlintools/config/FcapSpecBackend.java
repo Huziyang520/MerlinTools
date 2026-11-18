@@ -124,6 +124,11 @@ final class FcapSpecBackend implements ConfigBackend {
         return this.name;
     }
 
+    @Override
+    public boolean ready() {
+        return this.spec.isLoaded();
+    }
+
     private record View(FcapSpecBackend backend) implements ConfigReader {
         @Override
         public boolean getBoolean(String key, boolean fallback) {

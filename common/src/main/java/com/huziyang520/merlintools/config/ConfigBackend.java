@@ -7,4 +7,8 @@ public interface ConfigBackend {
     void write(String key, String value);
     void save();
     String name();
+
+    default boolean ready() {
+        return true;
+    }
 }

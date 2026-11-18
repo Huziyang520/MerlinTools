@@ -207,6 +207,12 @@ public final class TomlFile implements ConfigReader {
         return keys;
     }
 
+    public static Map<String, String> valuesOf(String template) {
+        TomlFile file = new TomlFile(Path.of("defaults.toml"));
+        file.parse(List.of(template.split("\\R")));
+        return file.values;
+    }
+
     private static void write(Path path, String content) {
         try {
             Files.createDirectories(path.getParent());
