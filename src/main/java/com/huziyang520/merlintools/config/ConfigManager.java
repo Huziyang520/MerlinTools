@@ -42,6 +42,18 @@ public final class ConfigManager {
         reload();
     }
 
+    public static synchronized void adoptBackend(ConfigBackend backend) {
+        clientBackend = backend;
+        Constants.LOG.info("[MerlinTools] client switches are now read from {}", backend.name());
+        reload();
+    }
+
+    public static synchronized void adoptServerBackend(ConfigBackend backend) {
+        serverBackend = backend;
+        Constants.LOG.info("[MerlinTools] server switches are now read from {}", backend.name());
+        reload();
+    }
+
     public static ConfigBackend clientBackend() {
         return clientBackend;
     }

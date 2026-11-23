@@ -3,7 +3,6 @@
 package com.huziyang520.merlintools.client;
 
 import com.huziyang520.merlintools.Constants;
-import com.huziyang520.merlintools.config.MezzConfigBridge;
 import com.huziyang520.merlintools.network.DamageFeedbackSink;
 import com.huziyang520.merlintools.network.ServerSender;
 import com.huziyang520.merlintools.network.ToolOpenSink;
@@ -80,7 +79,6 @@ public final class MerlinToolsForgeClient {
     }
 
     public static void install() {
-        MezzConfigBridge.install();
         DamageFeedbackSink.setClientSink(payload ->
                 CombatFeedback.instance().onServerDamage(payload.damage(), payload.critical(), payload.targetId()));
 

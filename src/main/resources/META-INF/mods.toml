@@ -30,3 +30,12 @@ logoFile="mt.png"
     versionRange="${minecraft_version_range}"
     ordering="NONE"
     side="BOTH"
+
+[[dependencies.${mod_id}]]
+    # Optional: when present, the mod list's Config button opens the Neo style configuration screen.
+    # Without it the switches stay in config/MerlinTools/client.toml and server.toml.
+    modId="neoconfigurationscreenport"
+    mandatory=false
+    versionRange="[0.7,)"
+    ordering="NONE"
+    side="CLIENT"

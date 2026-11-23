@@ -1,4 +1,4 @@
-// One switch of either configuration file, declared once for every configuration screen: Cloth Config, Jupiter and ...
+// One switch of either configuration file, declared once for the Forge spec and the screen that reads it.
 
 package com.huziyang520.merlintools.config;
 
