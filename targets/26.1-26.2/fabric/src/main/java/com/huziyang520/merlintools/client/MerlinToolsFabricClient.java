@@ -4,7 +4,6 @@ package com.huziyang520.merlintools.client;
 
 import com.huziyang520.merlintools.Constants;
 import com.huziyang520.merlintools.config.FabricConfig;
-import com.huziyang520.merlintools.config.MezzConfigBridge;
 import com.huziyang520.merlintools.network.DamageFeedbackPayload;
 import com.huziyang520.merlintools.network.DamageFeedbackSink;
 import com.huziyang520.merlintools.network.ServerSender;
@@ -36,21 +35,33 @@ public class MerlinToolsFabricClient implements ClientModInitializer {
 
     private static final KeyMapping OPEN_MACROS = new KeyMapping(
             "key.merlintools.macros", MerlinUi.KEY_RIGHT, CATEGORY);
+    private static boolean editorWasDown;
+    private static boolean macrosWereDown;
 
     @Override
     public void onInitializeClient() {
-        if (!FabricConfig.install()) {
-            MezzConfigBridge.install();
-        }
+        FabricConfig.install();
         KeyMappingHelper.registerKeyMapping(OPEN_EDITOR);
         KeyMappingHelper.registerKeyMapping(OPEN_MACROS);
 
+        Constants.LOG.info("[MerlinTools] the item editor hotkey is {}", OPEN_EDITOR.saveString());
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            while (OPEN_EDITOR.consumeClick()) {
+            MerlinScreens.tick();
+            boolean editorDown = OPEN_EDITOR.isDown();
+            if (editorDown && !editorWasDown) {
                 MerlinScreens.openItemEditorFromHotkey();
             }
-            while (OPEN_MACROS.consumeClick()) {
+            editorWasDown = editorDown;
+            boolean macrosDown = OPEN_MACROS.isDown();
+            if (macrosDown && !macrosWereDown) {
                 MerlinScreens.openMacroScreen(null);
+            }
+            macrosWereDown = macrosDown;
+            while (OPEN_EDITOR.consumeClick()) {
+                editorWasDown = true;
+            }
+            while (OPEN_MACROS.consumeClick()) {
+                macrosWereDown = true;
             }
             CombatFeedback.instance().tick(client);
             MacroStorage.tick(client);
@@ -67,7 +78,6 @@ public class MerlinToolsFabricClient implements ClientModInitializer {
                 DamageFeedbackSink.handle(payload));
         ServerSender.setSink(payload -> ClientPlayNetworking.send((CustomPacketPayload) payload));
         HealthEditorItem.setOpener(target -> MerlinScreens.openHealthEditor(null, target));
-        FabricConfig.install();
 
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, buildContext) -> dispatcher.register(
                 ClientCommands.literal(Constants.MOD_ID)

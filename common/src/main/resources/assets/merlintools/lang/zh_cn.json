@@ -140,7 +140,7 @@
   "merlintools.configuration.tools.max_test_weapon_damage": "测试武器伤害上限",
   "merlintools.configuration.tools.max_test_weapon_damage.description": "测试武器伤害值的上限",
   "merlintools.configuration.tools.max_test_weapon_damage.tooltip": "测试武器伤害值的上限",
-  "message.merlintools.config.needs_screen": "MerlinTools：可视化配置界面需要安装 Cloth Config API 或 Jupiter，当前两者都未安装。可改为编辑 config/MerlinTools/client.toml。",
+  "message.merlintools.config.needs_screen": "MerlinTools：可视化配置界面需要安装 Forge Config API Port，当前未安装。可改为编辑 config/MerlinTools/client.toml。",
   "message.merlintools.no_permission": "MerlinTools：服务端未授予你使用该工具的权限",
   "key.category.merlintools.main": "MerlinTools"
 }

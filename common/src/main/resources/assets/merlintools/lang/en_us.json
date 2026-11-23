@@ -140,7 +140,7 @@
   "merlintools.configuration.tools.max_test_weapon_damage": "Test weapon damage ceiling",
   "merlintools.configuration.tools.max_test_weapon_damage.description": "Upper bound for the damage value of the test weapons.",
   "merlintools.configuration.tools.max_test_weapon_damage.tooltip": "Upper bound for the damage value of the test weapons.",
-  "message.merlintools.config.needs_screen": "MerlinTools: the visual configuration screen needs Cloth Config API or Jupiter, and neither is installed. Edit config/MerlinTools/client.toml instead.",
+  "message.merlintools.config.needs_screen": "MerlinTools: the visual configuration screen needs Forge Config API Port, which is not installed. Edit config/MerlinTools/client.toml instead.",
   "message.merlintools.no_permission": "MerlinTools: this server has not granted you permission to use that tool",
   "key.category.merlintools.main": "MerlinTools"
 }
