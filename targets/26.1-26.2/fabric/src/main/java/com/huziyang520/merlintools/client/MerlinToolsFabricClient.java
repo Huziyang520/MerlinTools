@@ -11,7 +11,10 @@ import com.huziyang520.merlintools.tools.HealthEditorItem;
 import com.huziyang520.merlintools.tools.hud.CombatFeedback;
 import com.huziyang520.merlintools.tools.macro.MacroStorage;
 import com.huziyang520.merlintools.tools.ui.MerlinScreens;
-import com.huziyang520.merlintools.tools.ui.MerlinUi;
+import com.mojang.blaze3d.platform.InputConstants;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
@@ -31,12 +34,13 @@ public class MerlinToolsFabricClient implements ClientModInitializer {
             Identifier.fromNamespaceAndPath(Constants.MOD_ID, "main"));
 
     private static final KeyMapping OPEN_EDITOR = new KeyMapping(
-            "key.merlintools.open_editor", MerlinUi.KEY_LEFT, CATEGORY);
+            "key.merlintools.open_editor", InputConstants.Type.KEYSYM, InputConstants.KEY_LEFT, CATEGORY);
 
     private static final KeyMapping OPEN_MACROS = new KeyMapping(
-            "key.merlintools.macros", MerlinUi.KEY_RIGHT, CATEGORY);
+            "key.merlintools.macros", InputConstants.Type.KEYSYM, InputConstants.KEY_RIGHT, CATEGORY);
     private static boolean editorWasDown;
     private static boolean macrosWereDown;
+    private static boolean hotkeyDefaultsChecked;
 
     @Override
     public void onInitializeClient() {
@@ -46,6 +50,10 @@ public class MerlinToolsFabricClient implements ClientModInitializer {
 
         Constants.LOG.info("[MerlinTools] the item editor hotkey is {}", OPEN_EDITOR.saveString());
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            if (!hotkeyDefaultsChecked) {
+                hotkeyDefaultsChecked = true;
+                migrateLegacyHotkeys(client);
+            }
             MerlinScreens.tick();
             boolean editorDown = OPEN_EDITOR.isDown();
             if (editorDown && !editorWasDown) {
@@ -121,5 +129,34 @@ public class MerlinToolsFabricClient implements ClientModInitializer {
             }
             return net.minecraft.world.InteractionResult.PASS;
         });
+    }
+
+    private static void migrateLegacyHotkeys(net.minecraft.client.Minecraft minecraft) {
+        Path marker = minecraft.gameDirectory.toPath()
+                .resolve("config").resolve(Constants.CONFIG_DIRECTORY).resolve(".keybindings_v2");
+        if (Files.exists(marker)) {
+            return;
+        }
+        boolean changed = remapLegacyKey(OPEN_EDITOR, InputConstants.KEY_P, InputConstants.KEY_LEFT)
+                | remapLegacyKey(OPEN_MACROS, InputConstants.KEY_O, InputConstants.KEY_RIGHT);
+        if (changed) {
+            KeyMapping.resetMapping();
+            minecraft.options.save();
+            Constants.LOG.info("[MerlinTools] moved the legacy P/O hotkeys to left/right");
+        }
+        try {
+            Files.createDirectories(marker.getParent());
+            Files.writeString(marker, "1");
+        } catch (IOException exception) {
+            Constants.LOG.warn("[MerlinTools] could not write the keybinding migration marker", exception);
+        }
+    }
+
+    private static boolean remapLegacyKey(KeyMapping mapping, int legacyKey, int fixedKey) {
+        if (!mapping.saveString().equals(InputConstants.Type.KEYSYM.getOrCreate(legacyKey).getName())) {
+            return false;
+        }
+        mapping.setKey(InputConstants.Type.KEYSYM.getOrCreate(fixedKey));
+        return true;
     }
 }
