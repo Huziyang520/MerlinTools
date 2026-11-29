@@ -25,7 +25,24 @@ import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.TridentItem;
 
 public final class MerlinScreens {
+    private static Screen pendingScreen;
+
     private MerlinScreens() {
+    }
+
+    private static void show(Screen screen) {
+        pendingScreen = screen;
+    }
+
+    // Screens are opened from the next client tick: a command runs inside the chat screen, which
+    // closes right after it and would take a screen opened here with it.
+    public static void tick() {
+        Screen next = pendingScreen;
+        if (next == null) {
+            return;
+        }
+        pendingScreen = null;
+        Minecraft.getInstance().setScreen(next);
     }
 
     private static boolean mayOpenEditorLocally(Player player, boolean health) {
@@ -101,7 +118,7 @@ public final class MerlinScreens {
         if (!mayOpenEditorLocally(player, false)) {
             return;
         }
-        minecraft.setScreen(new ItemEditorScreen(null, held));
+        show(new ItemEditorScreen(null, held));
     }
 
     public static void openItemEditorFromHotkey() {
@@ -139,7 +156,7 @@ public final class MerlinScreens {
                     + "(merlintools-client.toml: macros.enabled = false)");
             return;
         }
-        Minecraft.getInstance().setScreen(new MacroScreen(parent));
+        show(new MacroScreen(parent));
     }
 
     public static boolean openConfigScreen(Screen parent) {
@@ -175,7 +192,7 @@ public final class MerlinScreens {
         if (!mayOpenEditorLocally(player, true)) {
             return false;
         }
-        minecraft.setScreen(new HealthEditorScreen(parent, target));
+        show(new HealthEditorScreen(parent, target));
         return true;
     }
 }

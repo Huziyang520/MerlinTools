@@ -50,8 +50,8 @@ public final class MerlinScreens {
         if (!allowed) {
             String which = health ? "health editor" : "item editor";
             Constants.LOG.info("[MerlinTools] the {} was refused locally: this server requires command permission "
-                    + "for it (server.toml: security.*_requires_permission = true)", which);
-            player.sendOverlayMessage(Component.translatable("message.merlinlib.no_permission"));
+                    + "for it (merlintools-common.toml: security.*_requires_permission = true)", which);
+            player.sendOverlayMessage(Component.translatable("message.merlintools.no_permission"));
         }
         return allowed;
     }
@@ -62,7 +62,7 @@ public final class MerlinScreens {
         }
         if (!ConfigManager.server().testingToolkitEnabled()) {
             Constants.LOG.info("[MerlinTools] {} was requested but the testing toolkit is switched off "
-                    + "(server.toml: tools.enable_testing_toolkit = false)", "a toolkit screen");
+                    + "(merlintools-common.toml: tools.enable_testing_toolkit = false)", "a toolkit screen");
             return false;
         }
         return true;
@@ -76,7 +76,7 @@ public final class MerlinScreens {
             return true;
         }
         Constants.LOG.info("[MerlinTools] {} is not a weapon, tool or piece of equipment, so the item editor "
-                + "refused it (server.toml: tools.allow_editing_all_items = false)", stack.getItem());
+                + "refused it (merlintools-common.toml: tools.allow_editing_all_items = false)", stack.getItem());
         return false;
     }
 
@@ -123,7 +123,7 @@ public final class MerlinScreens {
         }
         if (!ConfigManager.client().macrosEnabled()) {
             Constants.LOG.info("[MerlinTools] the macro screen was requested but macros are switched off "
-                    + "(client.toml: macros.enabled = false)");
+                    + "(merlintools-client.toml: macros.enabled = false)");
             return;
         }
         show(new MacroScreen(parent));
@@ -155,7 +155,7 @@ public final class MerlinScreens {
         }
         if (ConfigManager.server().healthEditorRequiresItem() && !holdingItem) {
             Constants.LOG.info("[MerlinTools] the health editor needs the health editor item held "
-                    + "(server.toml: tools.health_editor_requires_item = true)");
+                    + "(merlintools-common.toml: tools.health_editor_requires_item = true)");
             return false;
         }
 

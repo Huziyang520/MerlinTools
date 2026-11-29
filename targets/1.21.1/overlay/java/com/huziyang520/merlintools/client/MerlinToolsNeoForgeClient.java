@@ -31,7 +31,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 @Mod(value = Constants.MOD_ID, dist = Dist.CLIENT)
 public class MerlinToolsNeoForgeClient {
-    private static final String CATEGORY = "key.categories.merlintools";
+    // The same label key the 26.x key categories use, so the Controls screen shows one name.
+    private static final String CATEGORY = "key.category.merlintools.main";
 
     private static final KeyMapping OPEN_EDITOR = new KeyMapping(
             "key.merlintools.open_editor", MerlinUi.KEY_LEFT, CATEGORY);
@@ -108,6 +109,7 @@ public class MerlinToolsNeoForgeClient {
     }
 
     private void onClientTick(ClientTickEvent.Post event) {
+        MerlinScreens.tick();
         while (OPEN_EDITOR.consumeClick()) {
             MerlinScreens.openItemEditorFromHotkey();
         }
