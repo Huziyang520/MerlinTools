@@ -53,18 +53,6 @@ public final class ClientConfig {
             # Upper bound on simultaneous damage numbers; the oldest one is dropped first.
             max_concurrent = 32
 
-            [particles]
-            # Cap how many particles this client draws. Some paths of the game ask for one particle per point
-            # of damage, so a single hit with a very large number can freeze the client while it builds them
-            # all - the frame never finishes because it is still making particles. When enabled, at most
-            # `limit` particles are drawn per 1/20 second; the rest are dropped before they exist. On by
-            # default.
-            limit_enabled = true
-            # How many particles may be drawn per 1/20 second. 512 is far above what normal play produces
-            # (rain, explosions, a busy farm) and still keeps a damage number in the thousands from freezing
-            # the client. Lower it if a very large hit still stutters.
-            limit = 512
-
             [editor]
             # Allow the editor hotkey to open the item editor. Off by default, so the library can be
             # installed without claiming a key. Toggle it in game with /merlintools editorhotkey on.
@@ -98,8 +86,6 @@ public final class ClientConfig {
     private int editorScrollStep = 1;
     private int editorScrollStepFast = 10;
     private boolean macrosEnabled = true;
-    private boolean particleLimitEnabled = true;
-    private int particleLimit = 512;
     private List<ContentError> errors = List.of();
 
     public static ClientConfig load() {
@@ -123,8 +109,6 @@ public final class ClientConfig {
         config.floatingTextNormalColor = file.getColor("floating_text.normal_color", MerlinColor.WHITE);
         config.floatingTextCriticalColor = file.getColor("floating_text.critical_color", MerlinColor.ORANGE);
         config.floatingTextMaxConcurrent = file.getInt("floating_text.max_concurrent", 32, 1, 512);
-        config.particleLimitEnabled = file.getBoolean("particles.limit_enabled", true);
-        config.particleLimit = file.getInt("particles.limit", 512, 1, 1000000);
         config.editorHotkeyEnabled = file.getBoolean("editor.hotkey_enabled", false);
         config.editorShiftStep = file.getInt("editor.shift_step", 10, 1, 100000);
         config.editorScrollStep = file.getInt("editor.scroll_step", 1, 1, 1000);
@@ -219,14 +203,6 @@ public final class ClientConfig {
 
     public boolean macrosEnabled() {
         return this.macrosEnabled;
-    }
-
-    public boolean particleLimitEnabled() {
-        return this.particleLimitEnabled;
-    }
-
-    public int particleLimit() {
-        return this.particleLimit;
     }
 
     public boolean hudCollapse() {
