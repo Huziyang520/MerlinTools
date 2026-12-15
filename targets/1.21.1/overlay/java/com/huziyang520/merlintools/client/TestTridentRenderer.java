@@ -1,6 +1,3 @@
-// Draws the testing trident the way the vanilla renderer draws Items.TRIDENT, and keeps the flat
-// sprite wherever the item is shown as a picture.
-
 package com.huziyang520.merlintools.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -22,7 +19,7 @@ import org.joml.Matrix4f;
 public final class TestTridentRenderer extends BlockEntityWithoutLevelRenderer {
     private static final ResourceLocation SPRITE =
             ResourceLocation.fromNamespaceAndPath("merlintools", "item/test_trident");
-    // Depth the generated item models bake their quad at, in the same 0..1 item space.
+
     private static final float SPRITE_Z = 7.5F / 16.0F;
 
     private static TestTridentRenderer instance;
@@ -58,7 +55,6 @@ public final class TestTridentRenderer extends BlockEntityWithoutLevelRenderer {
         pose.popPose();
     }
 
-    // The contexts the model file shows as a picture; the ones it does not cover are the hand.
     private static boolean isFlat(ItemDisplayContext context) {
         return context == ItemDisplayContext.GUI
                 || context == ItemDisplayContext.GROUND

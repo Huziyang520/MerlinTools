@@ -1,5 +1,3 @@
-// Wiring of the configuration screens on Fabric: Forge Config API Port is the only provider now.
-
 package com.huziyang520.merlintools.config;
 
 import com.huziyang520.merlintools.Constants;
@@ -28,7 +26,7 @@ public final class FabricConfig {
         }
         FcapConfigs.install();
         ConfigManager.setBackend(FcapConfigs.clientBackend());
-        // 服务端开关同样走 Forge Config API Port，否则读不到 common 里的值
+
         ConfigManager.setServerBackend(FcapConfigs.commonBackend());
         ModConfigEvents.loading(Constants.MOD_ID).register(FabricConfig::adopt);
         ModConfigEvents.reloading(Constants.MOD_ID).register(FabricConfig::adopt);

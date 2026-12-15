@@ -1,5 +1,3 @@
-// The NeoForge store for MerlinTools's switches: one spec per half, answered through ConfigReader.
-
 package com.huziyang520.merlintools.config;
 
 import com.huziyang520.merlintools.Constants;

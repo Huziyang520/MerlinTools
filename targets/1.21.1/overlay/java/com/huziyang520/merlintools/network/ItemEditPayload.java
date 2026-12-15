@@ -1,5 +1,3 @@
-// Client to server item edit request from the item editor screen.
-
 package com.huziyang520.merlintools.network;
 
 import com.huziyang520.merlintools.Constants;

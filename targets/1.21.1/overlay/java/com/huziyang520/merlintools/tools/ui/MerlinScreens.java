@@ -1,5 +1,3 @@
-// Client side entry points for the MerlinTools screens, and the one place that decides whether a screen may open on this ...
-
 package com.huziyang520.merlintools.tools.ui;
 
 import com.huziyang520.merlintools.Constants;
@@ -34,8 +32,6 @@ public final class MerlinScreens {
         pendingScreen = screen;
     }
 
-    // Screens are opened from the next client tick: a command runs inside the chat screen, which
-    // closes right after it and would take a screen opened here with it.
     public static void tick() {
         Screen next = pendingScreen;
         if (next == null) {
@@ -166,7 +162,6 @@ public final class MerlinScreens {
     public static boolean hasConfigScreen() {
         return ConfigScreens.available();
     }
-
 
     public static boolean openHealthEditor(Screen parent, LivingEntity target) {
         Minecraft minecraft = Minecraft.getInstance();

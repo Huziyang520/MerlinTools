@@ -1,5 +1,3 @@
-// Access to the upper bound of a ranged attribute, which vanilla keeps in a final field.
-
 package com.huziyang520.merlintools.mixin;
 
 import net.minecraft.world.entity.ai.attributes.RangedAttribute;

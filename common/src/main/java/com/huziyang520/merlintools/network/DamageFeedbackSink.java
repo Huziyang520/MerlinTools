@@ -1,5 +1,3 @@
-// Where the client side hands incoming damage feedback to.
-
 package com.huziyang520.merlintools.network;
 
 import java.util.function.Consumer;

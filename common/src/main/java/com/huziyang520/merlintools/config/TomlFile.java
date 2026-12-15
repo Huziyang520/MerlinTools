@@ -1,5 +1,3 @@
-// Reader and writer of the small, commented TOML subset MerlinTools keeps its switches in: comments, blank lines, [section] ...
-
 package com.huziyang520.merlintools.config;
 
 import com.huziyang520.merlintools.content.ContentError;

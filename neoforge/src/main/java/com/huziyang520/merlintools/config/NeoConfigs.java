@@ -1,5 +1,3 @@
-// Declares MerlinTools's switches as two NeoForge configurations - the client half and the shared half - and hands them to ...
-
 package com.huziyang520.merlintools.config;
 
 import net.neoforged.fml.ModContainer;

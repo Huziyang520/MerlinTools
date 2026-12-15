@@ -1,5 +1,3 @@
-// NeoForge client only entrypoint: keys, the combat overlay, the editor screens and the native config screen.
-
 package com.huziyang520.merlintools.client;
 
 import com.huziyang520.merlintools.Constants;

@@ -1,5 +1,3 @@
-// The server half of the switch table: the authoritative switches of server.toml, in the order that file documents them.
-
 package com.huziyang520.merlintools.config;
 
 import java.util.LinkedHashMap;

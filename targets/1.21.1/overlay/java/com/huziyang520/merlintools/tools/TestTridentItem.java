@@ -1,5 +1,3 @@
-// The testing trident, with the one extra hook a custom trident needs to render like the vanilla one.
-
 package com.huziyang520.merlintools.tools;
 
 import net.minecraft.world.item.TridentItem;

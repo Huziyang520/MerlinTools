@@ -1,5 +1,3 @@
-// Records how many particles the cap has dropped, and says so in the log.
-
 package com.huziyang520.merlintools.tools;
 
 import com.huziyang520.merlintools.Constants;

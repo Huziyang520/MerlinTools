@@ -1,5 +1,3 @@
-// Reads the two client members whose names differ between 26.1 and 26.2, so one jar serves both.
-
 package com.huziyang520.merlintools.client;
 
 import net.minecraft.client.Camera;

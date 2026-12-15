@@ -1,5 +1,3 @@
-// Opens the health editor for the player themselves on a sneak right click into thin air.
-
 package com.huziyang520.merlintools.mixin;
 
 import com.huziyang520.merlintools.tools.HealthEditorItem;

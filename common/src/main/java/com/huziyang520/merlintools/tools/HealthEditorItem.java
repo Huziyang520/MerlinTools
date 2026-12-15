@@ -1,5 +1,3 @@
-// The health editor item: sneak and use it on a living entity to open the health editor for it.
-
 package com.huziyang520.merlintools.tools;
 
 import com.huziyang520.merlintools.Constants;

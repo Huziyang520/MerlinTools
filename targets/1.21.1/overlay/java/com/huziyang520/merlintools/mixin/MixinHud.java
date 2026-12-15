@@ -1,5 +1,3 @@
-// Draws very large health as one vanilla heart plus the numbers, instead of one heart per two points.
-
 package com.huziyang520.merlintools.mixin;
 
 import com.huziyang520.merlintools.Constants;

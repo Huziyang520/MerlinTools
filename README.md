@@ -25,7 +25,7 @@ A testing toolkit for Minecraft: editable test weapons, an item editor, a health
 
 ### 📥 Install
 
-Drop the jar into `mods/`. Fabric needs Fabric API. Cloth Config is optional: with it installed the configuration opens in Cloth's screen, without it the mod edits its own files.
+Drop the jar into `mods/`. Fabric needs Fabric API and Forge Config API Port. Forge needs Neo Configuration Screen Port. NeoForge uses its own configuration page.
 
 ### ⚙️ Configuration
 
@@ -68,7 +68,7 @@ CC0 1.0 Universal — do whatever you want with it. Copyright (c) 2026 Huziyang5
 
 ### 📥 安装
 
-把 jar 放进 `mods/`。Fabric 端需要 Fabric API；Cloth Config 是可选的，装了才用它的配置界面，不装就由模组自己读写配置文件。
+把 jar 放进 `mods/`。Fabric 端需要 Fabric API 与 Forge Config API Port；Forge 端需要 Neo Configuration Screen Port；NeoForge 使用自带的配置页。
 
 ### ⚙️ 配置
 

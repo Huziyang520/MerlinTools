@@ -1,0 +1,23 @@
+ext.sharedJavaFromCommon = [
+        'com/huziyang520/merlintools/Constants.java',
+        'com/huziyang520/merlintools/api/SearchApi.java',
+        'com/huziyang520/merlintools/config/ConfigDirectory.java',
+        'com/huziyang520/merlintools/config/ConfigReader.java',
+        'com/huziyang520/merlintools/config/TomlBackend.java',
+        'com/huziyang520/merlintools/mixin/RangedAttributeAccessor.java',
+        'com/huziyang520/merlintools/network/DamageFeedbackSink.java',
+        'com/huziyang520/merlintools/platform/services/ILoaderBridge.java',
+        'com/huziyang520/merlintools/tools/ParticleDiagnostics.java',
+        'com/huziyang520/merlintools/tools/hotkey/KeyCombo.java',
+]
+
+ext.sharedResourcesFromCommon = [
+        'assets/merlintools/models/item/health_editor.json',
+        'assets/merlintools/models/item/test_axe.json',
+        'assets/merlintools/models/item/test_sword.json',
+        'assets/merlintools/textures/item/health_editor.png',
+        'assets/merlintools/textures/item/test_axe.png',
+        'assets/merlintools/textures/item/test_sword.png',
+        'assets/merlintools/textures/item/test_trident.png',
+        'merlintools/pinyin.txt',
+]

@@ -1,5 +1,3 @@
-// Fabric entrypoint: item registration, the two edit payloads and the damage readout.
-
 package com.huziyang520.merlintools;
 
 import com.huziyang520.merlintools.config.ConfigManager;

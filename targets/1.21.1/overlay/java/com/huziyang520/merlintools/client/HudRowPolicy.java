@@ -1,5 +1,3 @@
-// The rules the folded health row and the armour bar follow, in one place.
-
 package com.huziyang520.merlintools.client;
 
 import com.huziyang520.merlintools.config.ClientConfig;

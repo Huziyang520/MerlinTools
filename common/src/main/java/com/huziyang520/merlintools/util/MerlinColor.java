@@ -1,5 +1,3 @@
-// Colour helpers for potions and effects.
-
 package com.huziyang520.merlintools.util;
 
 import java.util.LinkedHashMap;

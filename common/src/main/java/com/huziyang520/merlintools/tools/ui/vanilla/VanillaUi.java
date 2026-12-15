@@ -1,5 +1,3 @@
-// The vanilla look and feel of every MerlinTools screen, expressed as drawing primitives plus the few measurements screens ...
-
 package com.huziyang520.merlintools.tools.ui.vanilla;
 
 import net.minecraft.client.gui.Font;
@@ -48,12 +46,15 @@ public final class VanillaUi {
     }
 
     public static void panel(GuiGraphicsExtractor graphics, int x, int y, int width, int height) {
-        roundedRect(graphics, x, y, width, height, PANEL_OUTLINE);
-        roundedRect(graphics, x + 1, y + 1, width - 2, height - 2, PANEL_BODY);
-        graphics.fill(x + 2, y + 1, x + width - 2, y + 2, PANEL_HIGHLIGHT);
-        graphics.fill(x + 1, y + 2, x + 2, y + height - 2, PANEL_HIGHLIGHT);
-        graphics.fill(x + 2, y + height - 2, x + width - 2, y + height - 1, PANEL_SHADOW);
-        graphics.fill(x + width - 2, y + 2, x + width - 1, y + height - 2, PANEL_SHADOW);
+        if (width <= 0 || height <= 0) {
+            return;
+        }
+        graphics.fill(x, y, x + width, y + height, PANEL_OUTLINE);
+        graphics.fill(x + 1, y + 1, x + width - 1, y + height - 1, PANEL_BODY);
+        graphics.fill(x + 1, y + 1, x + width - 1, y + 2, PANEL_HIGHLIGHT);
+        graphics.fill(x + 1, y + 1, x + 2, y + height - 1, PANEL_HIGHLIGHT);
+        graphics.fill(x + 1, y + height - 2, x + width - 1, y + height - 1, PANEL_SHADOW);
+        graphics.fill(x + width - 2, y + 1, x + width - 1, y + height - 1, PANEL_SHADOW);
     }
 
     public static void roundedRect(GuiGraphicsExtractor graphics, int x, int y, int width, int height, int color) {

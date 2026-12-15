@@ -1,5 +1,3 @@
-// The client half of the switch table: display options and interaction tuning, in the order client.toml documents them.
-
 package com.huziyang520.merlintools.config;
 
 import java.util.LinkedHashMap;

@@ -1,5 +1,3 @@
-// Watches key combinations and runs the action bound to each of them.
-
 package com.huziyang520.merlintools.tools.hotkey;
 
 import com.mojang.blaze3d.platform.InputConstants;

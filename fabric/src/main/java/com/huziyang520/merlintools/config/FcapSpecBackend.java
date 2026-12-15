@@ -1,5 +1,3 @@
-// The Forge Config API Port store for MerlinTools's switches: same spec shape as the NeoForge half.
-
 package com.huziyang520.merlintools.config;
 
 import com.huziyang520.merlintools.Constants;

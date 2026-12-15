@@ -101,19 +101,17 @@ Not every line ships every item; one that is missing on your line simply is not 
 | Line | How the screen is reached |
 |---|---|
 | NeoForge | **Config** in the mods list, or `/merlintools config` — NeoForge's own page |
-| Fabric | `/merlintools config` or the mod menu entry, drawn by **Cloth Config**; on a client with MezzConfig instead, its own page |
-| Forge | **Config** in the mods list, or `/merlintools config`, drawn by **Cloth Config** |
+| Fabric | `/merlintools config` or the mod menu entry, drawn by **Forge Config API Port** |
+| Forge | **Config** in the mods list, or `/merlintools config`, drawn by **Neo Configuration Screen Port** |
 
 The screen lists the client switches first, then `security` and `tools` from the server file, in the
 order this guide lists them.
 
 ### Dependencies
 
-- **Fabric:** Fabric API.
-- **Cloth Config** is optional. Without it, `/merlintools config` says so and the switches are read from
-  and written to the files, so nothing is lost except the window — the commands and the editors work
-  either way.
-- Nothing else is required, and MerlinTools does not need a library mod to run.
+- **Fabric:** Fabric API and Forge Config API Port, both required.
+- **Forge:** Neo Configuration Screen Port, required.
+- **NeoForge:** nothing beyond NeoForge itself.
 
 ---
 
@@ -211,13 +209,12 @@ order this guide lists them.
 |---|---|
 | NeoForge | 模组列表里的 **配置（Config）**，或 `/merlintools config`——NeoForge 自己的页面 |
 | Fabric | `/merlintools config` 或模组菜单入口，由 **Cloth Config** 绘制；装了 MezzConfig 的客户端则用它的配置页 |
-| Forge | 模组列表里的 **配置**，或 `/merlintools config`，由 **Cloth Config** 绘制 |
+| Forge | 模组列表里的 **配置**，或 `/merlintools config`，由 **Neo Configuration Screen Port** 绘制 |
 
 界面先列客户端开关，然后是服务端文件的 `security` 与 `tools`，顺序与本文一致。
 
 ### 依赖
 
-- **Fabric** 需要 Fabric API。
-- **Cloth Config** 是可选的。没装时 `/merlintools config` 会说明这一点，开关仍在文件里读写，
-  除了窗口不会少任何东西——指令与各个编辑界面照常可用。
-- 别的不需要，MerlinTools 不依赖任何前置库。
+- **Fabric** 需要 Fabric API 与 Forge Config API Port，均为必选前置。
+- **Forge** 需要 Neo Configuration Screen Port，为必选前置。
+- **NeoForge** 除 NeoForge 本体外不需要其它前置。

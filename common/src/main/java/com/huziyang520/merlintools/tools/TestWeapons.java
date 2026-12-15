@@ -1,5 +1,3 @@
-// The four testing weapons, each one a variant of its vanilla counterpart.
-
 package com.huziyang520.merlintools.tools;
 
 import com.huziyang520.merlintools.Constants;

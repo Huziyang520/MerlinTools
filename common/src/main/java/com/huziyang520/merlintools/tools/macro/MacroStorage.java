@@ -1,5 +1,3 @@
-// Client local command macros: named command lists bound to a combination of keys, stored next to the other MerlinTools ...
-
 package com.huziyang520.merlintools.tools.macro;
 
 import com.google.gson.Gson;

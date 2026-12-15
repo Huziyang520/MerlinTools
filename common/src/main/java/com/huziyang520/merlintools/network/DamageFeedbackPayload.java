@@ -1,5 +1,3 @@
-// Server to client damage feedback, the library's single source of "what did that swing deal".
-
 package com.huziyang520.merlintools.network;
 
 import com.huziyang520.merlintools.Constants;

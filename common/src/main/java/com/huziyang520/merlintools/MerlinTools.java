@@ -1,5 +1,3 @@
-// Loader independent bootstrap of MerlinTools.
-
 package com.huziyang520.merlintools;
 
 import com.huziyang520.merlintools.config.ConfigManager;

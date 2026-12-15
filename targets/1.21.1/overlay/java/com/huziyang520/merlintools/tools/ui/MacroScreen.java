@@ -1,5 +1,3 @@
-// The command macro screen.
-
 package com.huziyang520.merlintools.tools.ui;
 
 import com.huziyang520.merlintools.tools.hotkey.HotkeyRegistry;

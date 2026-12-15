@@ -1,5 +1,3 @@
-// Fabric bridge: registers straight into the vanilla registry.
-
 package com.huziyang520.merlintools.platform;
 
 import com.huziyang520.merlintools.platform.services.IRegistrationBridge;

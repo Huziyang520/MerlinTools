@@ -1,5 +1,3 @@
-// Declares MerlinTools's switches through Forge Config API Port so the Fabric screen matches NeoForge.
-
 package com.huziyang520.merlintools.config;
 
 import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;

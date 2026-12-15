@@ -1,5 +1,3 @@
-// Supplies the creative inventory entries for the testing items.
-
 package com.huziyang520.merlintools.tools;
 
 import com.huziyang520.merlintools.Constants;

@@ -1,5 +1,3 @@
-// Mod Menu integration: gives MerlinTools the config button on the Fabric mods list screen.
-
 package com.huziyang520.merlintools.fabric;
 
 import com.huziyang520.merlintools.tools.ui.ConfigScreens;

@@ -1,5 +1,3 @@
-// A loader supplied store for MerlinTools's switches.
-
 package com.huziyang520.merlintools.config;
 
 public interface ConfigBackend {

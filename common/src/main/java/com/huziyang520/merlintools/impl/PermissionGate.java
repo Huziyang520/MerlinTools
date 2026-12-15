@@ -1,5 +1,3 @@
-// Server authoritative gate for every testing toolkit action.
-
 package com.huziyang520.merlintools.impl;
 
 import com.huziyang520.merlintools.config.ConfigManager;

@@ -1,5 +1,3 @@
-// A scroll region with the vanilla scrollbar, including dragging.
-
 package com.huziyang520.merlintools.tools.ui.vanilla;
 
 import net.minecraft.client.gui.GuiGraphics;

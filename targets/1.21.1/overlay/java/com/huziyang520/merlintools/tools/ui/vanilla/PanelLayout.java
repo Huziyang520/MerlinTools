@@ -1,5 +1,3 @@
-// A screen's panel rectangle plus the row cursor used to lay its content out.
-
 package com.huziyang520.merlintools.tools.ui.vanilla;
 
 import net.minecraft.client.gui.Font;

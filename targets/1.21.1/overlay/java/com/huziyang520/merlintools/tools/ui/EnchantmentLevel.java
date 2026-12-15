@@ -1,5 +1,3 @@
-// One selectable row of the enchantment picker: a concrete enchantment at a concrete level.
-
 package com.huziyang520.merlintools.tools.ui;
 
 import com.huziyang520.merlintools.tools.ui.vanilla.VanillaUi;

@@ -1,5 +1,3 @@
-// Base class of the MerlinTools toolkit screens.
-
 package com.huziyang520.merlintools.tools.ui.vanilla;
 
 import net.minecraft.client.Minecraft;

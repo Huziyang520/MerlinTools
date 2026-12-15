@@ -1,5 +1,3 @@
-// NeoForge entrypoint: item registration, the two edit payloads, the damage readout and the config files.
-
 package com.huziyang520.merlintools;
 
 import com.huziyang520.merlintools.config.ConfigManager;

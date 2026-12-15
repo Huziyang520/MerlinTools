@@ -1,5 +1,3 @@
-// The store behind an optional configuration screen: client.toml itself.
-
 package com.huziyang520.merlintools.config;
 
 import java.util.LinkedHashMap;

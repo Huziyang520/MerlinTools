@@ -1,5 +1,3 @@
-// Owns the two switch stores: both are read on startup and re-read on every configuration change.
-
 package com.huziyang520.merlintools.config;
 
 import com.huziyang520.merlintools.Constants;

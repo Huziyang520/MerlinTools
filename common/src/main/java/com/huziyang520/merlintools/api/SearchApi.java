@@ -1,5 +1,3 @@
-// 通用拼音搜索：中文按全拼、首字母和原文三种方式匹配，供各模组的搜索框复用。
-
 package com.huziyang520.merlintools.api;
 
 import java.io.BufferedReader;
@@ -82,7 +80,7 @@ public final class SearchApi {
                 }
             }
         } catch (Exception ignored) {
-            // An empty table simply falls back to plain substring matching.
+
         }
         table = map;
         return map;

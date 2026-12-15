@@ -1,5 +1,3 @@
-// Project wide constants.
-
 package com.huziyang520.merlintools;
 
 import org.slf4j.Logger;

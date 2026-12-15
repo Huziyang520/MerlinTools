@@ -1,5 +1,3 @@
-// One action bound to one or more keys that have to be held together.
-
 package com.huziyang520.merlintools.tools.hotkey;
 
 import java.util.ArrayList;

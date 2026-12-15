@@ -1,5 +1,3 @@
-// Client side entry points for the MerlinTools screens, and the one place that decides whether a screen may open on this ...
-
 package com.huziyang520.merlintools.tools.ui;
 
 import com.huziyang520.merlintools.Constants;
@@ -136,7 +134,6 @@ public final class MerlinScreens {
     public static boolean hasConfigScreen() {
         return ConfigScreens.available();
     }
-
 
     public static boolean openHealthEditor(Screen parent, LivingEntity target) {
         Minecraft minecraft = Minecraft.getInstance();

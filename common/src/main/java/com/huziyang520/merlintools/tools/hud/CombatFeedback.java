@@ -1,5 +1,3 @@
-// The combat feedback overlay: the nominal damage above the crosshair and the floating damage numbers.
-
 package com.huziyang520.merlintools.tools.hud;
 
 import com.huziyang520.merlintools.Constants;

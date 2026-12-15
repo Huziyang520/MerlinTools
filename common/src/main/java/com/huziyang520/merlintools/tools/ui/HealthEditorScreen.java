@@ -1,5 +1,3 @@
-// The health editor: edits the current and maximum health of one living entity.
-
 package com.huziyang520.merlintools.tools.ui;
 
 import com.huziyang520.merlintools.network.HealthEditPayload;

@@ -1,5 +1,3 @@
-// NeoForge implementation of IRegistrationBridge.
-
 package com.huziyang520.merlintools.platform;
 
 import com.huziyang520.merlintools.platform.services.IRegistrationBridge;

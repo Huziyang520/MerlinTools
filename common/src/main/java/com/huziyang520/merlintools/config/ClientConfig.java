@@ -1,5 +1,3 @@
-// Client only switches: display options and interaction tuning, read at the moment they are used so a change is visible ...
-
 package com.huziyang520.merlintools.config;
 
 import com.huziyang520.merlintools.Constants;
@@ -50,7 +48,6 @@ public final class ClientConfig {
             critical_color = 0xFFFFAA00
             # Upper bound on simultaneous damage numbers; the oldest one is dropped first.
             max_concurrent = 32
-
 
             [editor]
             # Allow the editor hotkey to open the item editor. Off by default, so the library can be

@@ -1,5 +1,3 @@
-// Confirmation dialog for "remove every enchantment".
-
 package com.huziyang520.merlintools.tools.ui;
 
 import com.huziyang520.merlintools.tools.ui.vanilla.PanelLayout;

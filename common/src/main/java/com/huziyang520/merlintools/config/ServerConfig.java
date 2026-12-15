@@ -1,5 +1,3 @@
-// Server side switches.
-
 package com.huziyang520.merlintools.config;
 
 import com.huziyang520.merlintools.Constants;

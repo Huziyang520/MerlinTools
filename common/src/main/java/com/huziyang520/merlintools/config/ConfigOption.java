@@ -1,5 +1,3 @@
-// One switch of either configuration file, declared once for every configuration screen: Cloth Config, Jupiter and ...
-
 package com.huziyang520.merlintools.config;
 
 import java.util.ArrayList;

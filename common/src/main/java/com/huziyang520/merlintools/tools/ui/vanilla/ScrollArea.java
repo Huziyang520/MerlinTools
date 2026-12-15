@@ -1,5 +1,3 @@
-// A scroll region with the vanilla scrollbar, including dragging.
-
 package com.huziyang520.merlintools.tools.ui.vanilla;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -86,12 +84,6 @@ public final class ScrollArea {
         render(graphics, -1, -1);
     }
 
-    /**
-     * 26.x 按住左键期间不派发 mouseMoved，mouseDragged 也常收不到，
-     * 所以拖动直接按每帧指针位置算：按下置位、松开清除，中间不依赖任何事件。
-     *
-     * @return 本帧滚动位置是否变化，变了要让调用方重排行控件
-     */
     public boolean render(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         boolean moved = false;
         if (this.dragGrab != Integer.MIN_VALUE && mouseY >= 0) {
@@ -129,7 +121,7 @@ public final class ScrollArea {
 
     public boolean mouseDragged(MouseButtonEvent event) {
         if (this.dragGrab == Integer.MIN_VALUE) {
-            // 按下事件没收到也不要紧：拖动落点在滚条上就从指针处接管
+
             if (!scrollable() || !inBar(event.x(), event.y())) {
                 return false;
             }
@@ -144,7 +136,6 @@ public final class ScrollArea {
         this.dragGrab = Integer.MIN_VALUE;
         return dragging;
     }
-
 
     public boolean mouseScrolled(double mouseX, double mouseY, double amount) {
         if (!scrollable() || amount == 0.0D || !contains(mouseX, mouseY)) {

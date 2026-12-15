@@ -1,5 +1,3 @@
-// A single, actionable problem found while reading content definitions.
-
 package com.huziyang520.merlintools.content;
 
 import java.util.Objects;

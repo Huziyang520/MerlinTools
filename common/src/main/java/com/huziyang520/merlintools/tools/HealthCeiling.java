@@ -1,5 +1,3 @@
-// The health ceiling the health editor writes, and how it survives a death.
-
 package com.huziyang520.merlintools.tools;
 
 import com.huziyang520.merlintools.Constants;

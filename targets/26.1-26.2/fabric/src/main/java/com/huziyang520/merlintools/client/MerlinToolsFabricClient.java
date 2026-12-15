@@ -1,5 +1,3 @@
-// Fabric client entrypoint: the two key bindings, the combat overlay and the editor screens.
-
 package com.huziyang520.merlintools.client;
 
 import com.huziyang520.merlintools.Constants;

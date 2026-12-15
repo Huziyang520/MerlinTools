@@ -1,5 +1,3 @@
-// Second level picker: every enchantment of the running game, one row per level.
-
 package com.huziyang520.merlintools.tools.ui;
 
 import com.huziyang520.merlintools.config.ConfigManager;
@@ -162,7 +160,7 @@ public class EnchantSelectionScreen extends VanillaScreen {
             return;
         }
         boolean onlyApplicable = !ConfigManager.server().allowMismatchedEnchantments() && this.target != null;
-        // 互斥附魔不再列出：冲突不只看效果本身，也看叠在一起是否过强
+
         List<Holder<Enchantment>> existing = this.target == null ? List.of()
                 : List.copyOf(EnchantmentHelper.getEnchantmentsForCrafting(this.target).keySet());
         Set<String> seen = new HashSet<>();
@@ -208,7 +206,7 @@ public class EnchantSelectionScreen extends VanillaScreen {
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
         if (this.list != null && this.list.mouseClicked(event)) {
             layoutRows();
-            // 26.x 只有在拖动状态下才会派发 mouseDragged，按住滚动条才滑得动
+
             setDragging(true);
             return true;
         }

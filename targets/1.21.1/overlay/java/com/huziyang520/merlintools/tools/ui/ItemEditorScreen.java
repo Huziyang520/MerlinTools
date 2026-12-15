@@ -1,5 +1,3 @@
-// The item editor: rename any item, edit the enchantments of any item, and edit the base damage of a MerlinTools test ...
-
 package com.huziyang520.merlintools.tools.ui;
 
 import com.huziyang520.merlintools.config.ConfigManager;

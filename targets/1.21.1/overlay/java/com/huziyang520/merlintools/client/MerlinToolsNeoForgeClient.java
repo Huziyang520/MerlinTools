@@ -1,5 +1,3 @@
-// NeoForge client only entrypoint, declared with dist = CLIENT so a dedicated server never even loads this class and the ...
-
 package com.huziyang520.merlintools.client;
 
 import com.huziyang520.merlintools.Constants;
@@ -31,7 +29,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 @Mod(value = Constants.MOD_ID, dist = Dist.CLIENT)
 public class MerlinToolsNeoForgeClient {
-    // The same label key the 26.x key categories use, so the Controls screen shows one name.
+
     private static final String CATEGORY = "key.category.merlintools.main";
 
     private static final KeyMapping OPEN_EDITOR = new KeyMapping(
@@ -99,7 +97,6 @@ public class MerlinToolsNeoForgeClient {
         MerlinScreens.openConfigScreen(null);
         return 1;
     }
-
 
     private void onRegisterGuiLayers(RegisterGuiLayersEvent event) {
         event.registerAboveAll(

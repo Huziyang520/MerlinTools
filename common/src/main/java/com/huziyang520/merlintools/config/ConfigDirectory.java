@@ -1,5 +1,3 @@
-// Locates and fingerprints the MerlinTools configuration directory.
-
 package com.huziyang520.merlintools.config;
 
 import com.huziyang520.merlintools.Constants;

@@ -1,5 +1,3 @@
-// The three testing weapons.
-
 package com.huziyang520.merlintools.tools;
 
 import com.huziyang520.merlintools.Constants;

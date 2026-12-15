@@ -1,5 +1,3 @@
-// Client side sender for client to server payloads.
-
 package com.huziyang520.merlintools.network;
 
 import java.util.function.Consumer;

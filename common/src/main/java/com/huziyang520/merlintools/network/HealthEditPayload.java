@@ -1,5 +1,3 @@
-// Client to server health edit request from the health editor screen.
-
 package com.huziyang520.merlintools.network;
 
 import com.huziyang520.merlintools.Constants;

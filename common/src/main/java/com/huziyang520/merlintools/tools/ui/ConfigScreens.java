@@ -1,5 +1,3 @@
-// Holds the platform configuration screen, when the platform has one.
-
 package com.huziyang520.merlintools.tools.ui;
 
 import net.minecraft.client.Minecraft;

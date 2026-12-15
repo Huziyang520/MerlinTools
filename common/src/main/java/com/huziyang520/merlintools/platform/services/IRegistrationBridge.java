@@ -1,5 +1,3 @@
-// Loader specific bridge for registering content into a plain (non datapack) game registry.
-
 package com.huziyang520.merlintools.platform.services;
 
 import net.minecraft.core.Registry;

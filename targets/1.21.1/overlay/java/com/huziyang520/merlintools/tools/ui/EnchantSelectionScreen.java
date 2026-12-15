@@ -1,5 +1,3 @@
-// Second level picker: every enchantment of the running game, one row per level.
-
 package com.huziyang520.merlintools.tools.ui;
 
 import com.huziyang520.merlintools.api.SearchApi;
@@ -160,7 +158,7 @@ public class EnchantSelectionScreen extends VanillaScreen {
         this.all.clear();
         Set<String> seen = new HashSet<>();
         boolean onlyApplicable = !ConfigManager.server().allowMismatchedEnchantments() && this.target != null;
-        // 互斥附魔不再列出：冲突不只看效果本身，也看叠在一起是否过强
+
         java.util.List<net.minecraft.core.Holder<net.minecraft.world.item.enchantment.Enchantment>> existing =
                 this.target == null ? java.util.List.of()
                         : java.util.List.copyOf(net.minecraft.world.item.enchantment.EnchantmentHelper

@@ -1,5 +1,3 @@
-// Key codes shared by the screens.
-
 package com.huziyang520.merlintools.tools.ui;
 
 import com.mojang.blaze3d.platform.InputConstants;

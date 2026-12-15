@@ -32,9 +32,7 @@
         "fabricloader": ">=${fabric_loader_version}",
         "fabric-api": "*",
         "minecraft": ">=26.1 <26.3",
-        "java": ">=${java_version}"
-    },
-    "recommends": {
+        "java": ">=${java_version}",
         "forgeconfigapiport": "*"
     },
     "icon": "mt.png",
