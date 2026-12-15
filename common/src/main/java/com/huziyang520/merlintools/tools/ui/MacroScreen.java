@@ -48,7 +48,7 @@ public class MacroScreen extends VanillaScreen {
     private int hovered = -1;
 
     public MacroScreen(Screen parent) {
-        super(Component.translatable("gui.merlinlib.macro.title"));
+        super(Component.translatable("gui.merlintools.macro.title"));
         this.parent = parent;
     }
 
@@ -65,8 +65,8 @@ public class MacroScreen extends VanillaScreen {
         }
         int listWidth = Math.max(MIN_LIST_WIDTH, Math.min(widestName + 30, 220));
         int editorWidth = Math.max(MIN_EDITOR_WIDTH, Math.max(
-                this.font.width(Component.translatable("gui.merlinlib.macro.commands_hint")),
-                KEY_WIDTH + this.font.width(Component.translatable("gui.merlinlib.macro.key")) + 40));
+                this.font.width(Component.translatable("gui.merlintools.macro.commands_hint")),
+                KEY_WIDTH + this.font.width(Component.translatable("gui.merlintools.macro.key")) + 40));
         return listWidth + VanillaUi.GAP * 2 + editorWidth;
     }
 
@@ -94,7 +94,7 @@ public class MacroScreen extends VanillaScreen {
         int editorWidth = layout.right() - editorX;
         int bottom = layout.contentBottom() - VanillaUi.WIDGET_HEIGHT;
         int hintLines = VanillaUi.wrap(this.font,
-                Component.translatable("gui.merlinlib.macro.hint").getString(),
+                Component.translatable("gui.merlintools.macro.hint").getString(),
                 layout.contentWidth()).size();
         this.hintY = bottom - 6 - hintLines * 10;
         layout.gap(12 + 4);
@@ -104,16 +104,16 @@ public class MacroScreen extends VanillaScreen {
         this.list.setContentHeight(this.macros.size() * ROW_HEIGHT);
         int listButtonsY = this.list.y() + this.list.height() + 6;
         int half = (listWidth - VanillaUi.GAP) / 2;
-        this.addRenderableWidget(VanillaUi.button(Component.translatable("gui.merlinlib.macro.new"),
+        this.addRenderableWidget(VanillaUi.button(Component.translatable("gui.merlintools.macro.new"),
                 button -> this.createMacro(), left, listButtonsY, half));
-        this.addRenderableWidget(VanillaUi.button(Component.translatable("gui.merlinlib.macro.delete_all"),
+        this.addRenderableWidget(VanillaUi.button(Component.translatable("gui.merlintools.macro.delete_all"),
                 button -> this.deleteAll(), left + half + VanillaUi.GAP, listButtonsY,
                 listWidth - half - VanillaUi.GAP));
 
         this.nameLabelY = bodyTop;
         int nameY = bodyTop + LABEL;
         this.nameBox = VanillaUi.field(this.font, editorX, nameY, editorWidth,
-                Component.translatable("gui.merlinlib.macro.name"),
+                Component.translatable("gui.merlintools.macro.name"),
                 this.selected >= 0 ? this.macros.get(this.selected).name() : "", 48);
         this.addRenderableWidget(this.nameBox);
         this.commandsLabelY = nameY + VanillaUi.WIDGET_HEIGHT + 6;
@@ -126,9 +126,9 @@ public class MacroScreen extends VanillaScreen {
                 .setY(commandsY)
                 .setShowBackground(true)
                 .setShowDecorations(true)
-                .setPlaceholder(Component.translatable("gui.merlinlib.macro.commands_hint"))
+                .setPlaceholder(Component.translatable("gui.merlintools.macro.commands_hint"))
                 .build(this.font, editorWidth, commandsHeight,
-                        Component.translatable("gui.merlinlib.macro.commands"));
+                        Component.translatable("gui.merlintools.macro.commands"));
         this.commandsBox.setCharacterLimit(4096);
         this.commandsBox.setLineLimit(64);
         this.addRenderableWidget(this.commandsBox);
@@ -138,7 +138,7 @@ public class MacroScreen extends VanillaScreen {
 
         layout.cursorTo(bottom + VanillaUi.WIDGET_HEIGHT);
         int bottomHalf = layout.sliceWidth(2);
-        this.addRenderableWidget(VanillaUi.button(Component.translatable("gui.merlinlib.macro.apply"),
+        this.addRenderableWidget(VanillaUi.button(Component.translatable("gui.merlintools.macro.apply"),
                 button -> this.commit(), layout.left(), bottom, bottomHalf));
         this.addRenderableWidget(VanillaUi.button(Component.translatable("gui.done"),
                 button -> this.finish(), layout.sliceX(1, 2), bottom, bottomHalf));
@@ -226,7 +226,7 @@ public class MacroScreen extends VanillaScreen {
             }
         }
         String name = this.nameBox == null || this.nameBox.getValue().trim().isEmpty()
-                ? Component.translatable("gui.merlinlib.macro.untitled").getString()
+                ? Component.translatable("gui.merlintools.macro.untitled").getString()
                 : this.nameBox.getValue().trim();
         this.macros.set(this.selected, new MacroStorage.Macro(name, this.pending.keyList(), commands));
         persist();
@@ -249,7 +249,7 @@ public class MacroScreen extends VanillaScreen {
     private void createMacro() {
         commit();
         this.macros.add(new MacroStorage.Macro(
-                Component.translatable("gui.merlinlib.macro.new_name", this.macros.size() + 1).getString(),
+                Component.translatable("gui.merlintools.macro.new_name", this.macros.size() + 1).getString(),
                 List.of(), List.of()));
         this.selected = this.macros.size() - 1;
         persist();
@@ -300,11 +300,11 @@ public class MacroScreen extends VanillaScreen {
 
     private Component keyLabel() {
         if (this.capturing) {
-            return Component.translatable("gui.merlinlib.macro.capturing",
+            return Component.translatable("gui.merlintools.macro.capturing",
                     HotkeyRegistry.comboName(this.pending));
         }
         if (this.pending.isEmpty()) {
-            return Component.translatable("gui.merlinlib.macro.press_key");
+            return Component.translatable("gui.merlintools.macro.press_key");
         }
         return Component.literal(HotkeyRegistry.comboName(this.pending));
     }
@@ -435,17 +435,17 @@ public class MacroScreen extends VanillaScreen {
         int editorWidth = layout.right() - editorX;
         VanillaUi.text(graphics, this.font, this.title, left, layout.top(), VanillaUi.TEXT, layout.contentWidth());
         VanillaUi.separator(graphics, left, layout.right(), layout.top() + 12);
-        VanillaUi.text(graphics, this.font, Component.translatable("gui.merlinlib.macro.list"),
+        VanillaUi.text(graphics, this.font, Component.translatable("gui.merlintools.macro.list"),
                 left, this.listLabelY, VanillaUi.TEXT_HINT, this.list.width());
-        VanillaUi.text(graphics, this.font, Component.translatable("gui.merlinlib.macro.name"),
+        VanillaUi.text(graphics, this.font, Component.translatable("gui.merlintools.macro.name"),
                 editorX, this.nameLabelY, VanillaUi.TEXT_HINT, editorWidth);
-        VanillaUi.text(graphics, this.font, Component.translatable("gui.merlinlib.macro.commands"),
+        VanillaUi.text(graphics, this.font, Component.translatable("gui.merlintools.macro.commands"),
                 editorX, this.commandsLabelY, VanillaUi.TEXT_HINT, editorWidth);
-        VanillaUi.text(graphics, this.font, Component.translatable("gui.merlinlib.macro.key"),
+        VanillaUi.text(graphics, this.font, Component.translatable("gui.merlintools.macro.key"),
                 editorX, this.keyLabelY, VanillaUi.TEXT_HINT, editorWidth);
 
         if (this.macros.isEmpty()) {
-            VanillaUi.text(graphics, this.font, Component.translatable("gui.merlinlib.macro.empty"),
+            VanillaUi.text(graphics, this.font, Component.translatable("gui.merlintools.macro.empty"),
                     this.list.x() + 4, this.list.y() + 6, VanillaUi.TEXT_HINT, this.list.width() - 8);
         }
 
@@ -496,6 +496,6 @@ public class MacroScreen extends VanillaScreen {
     }
 
     private Component bottomLine() {
-        return Component.translatable("gui.merlinlib.macro.hint");
+        return Component.translatable("gui.merlintools.macro.hint");
     }
 }

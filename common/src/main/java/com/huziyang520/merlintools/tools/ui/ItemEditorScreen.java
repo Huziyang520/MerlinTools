@@ -53,7 +53,7 @@ public class ItemEditorScreen extends VanillaScreen {
     private boolean updatingFields;
 
     public ItemEditorScreen(Screen parent, ItemStack stack) {
-        super(Component.translatable("gui.merlinlib.editor.title"));
+        super(Component.translatable("gui.merlintools.editor.title"));
         this.parent = parent;
         this.working = stack.copy();
         this.testWeapon = TestWeapons.isTestWeapon(this.working);
@@ -67,12 +67,12 @@ public class ItemEditorScreen extends VanillaScreen {
 
     private List<Component> labels() {
         List<Component> labels = new ArrayList<>();
-        labels.add(Component.translatable("gui.merlinlib.editor.name"));
+        labels.add(Component.translatable("gui.merlintools.editor.name"));
         if (this.testWeapon) {
-            labels.add(Component.translatable("gui.merlinlib.editor.damage"));
+            labels.add(Component.translatable("gui.merlintools.editor.damage"));
         }
-        labels.add(Component.translatable("gui.merlinlib.editor.enchants"));
-        labels.add(Component.translatable("gui.merlinlib.editor.hint",
+        labels.add(Component.translatable("gui.merlintools.editor.enchants"));
+        labels.add(Component.translatable("gui.merlintools.editor.hint",
                 ConfigManager.client().editorShiftStep(), ConfigManager.client().editorScrollStep(),
                 ConfigManager.client().editorScrollStepFast()));
         return labels;
@@ -132,7 +132,7 @@ public class ItemEditorScreen extends VanillaScreen {
         layout.gap(LABEL);
         int nameY = layout.row(VanillaUi.WIDGET_HEIGHT);
         this.nameBox = VanillaUi.field(this.font, left, nameY, content,
-                Component.translatable("gui.merlinlib.editor.name"), displayName(), 64);
+                Component.translatable("gui.merlintools.editor.name"), displayName(), 64);
         this.addRenderableWidget(this.nameBox);
         layout.gap(6);
 
@@ -142,7 +142,7 @@ public class ItemEditorScreen extends VanillaScreen {
             int damageY = layout.row(VanillaUi.WIDGET_HEIGHT);
             this.damageBox = VanillaUi.field(this.font, left + VanillaUi.STEP_BUTTON + 4, damageY,
                     content - (VanillaUi.STEP_BUTTON + 4) * 2,
-                    Component.translatable("gui.merlinlib.editor.damage"),
+                    Component.translatable("gui.merlintools.editor.damage"),
                     Integer.toString(TestWeapons.weaponDamage(this.working).orElse(1)), 10);
             this.addRenderableWidget(this.damageBox);
             this.addRenderableWidget(VanillaUi.button(Component.literal("-"),
@@ -163,11 +163,11 @@ public class ItemEditorScreen extends VanillaScreen {
         this.list = new ScrollArea(left, listTop, content, listHeight, LIST_ROW);
         this.list.setContentHeight(this.rows.size() * LIST_ROW);
         int half = layout.sliceWidth(2);
-        this.addRenderableWidget(VanillaUi.button(Component.translatable("gui.merlinlib.editor.add_enchant"),
+        this.addRenderableWidget(VanillaUi.button(Component.translatable("gui.merlintools.editor.add_enchant"),
                 button -> Minecraft.getInstance().setScreenAndShow(new EnchantSelectionScreen(this,
                         this::addEnchantment, this.working)),
                 left, actionY, half));
-        this.addRenderableWidget(VanillaUi.button(Component.translatable("gui.merlinlib.editor.clear_enchant"),
+        this.addRenderableWidget(VanillaUi.button(Component.translatable("gui.merlintools.editor.clear_enchant"),
                 button -> Minecraft.getInstance().setScreenAndShow(new DeleteEnchantsConfirmScreen(this,
                         this::clearEnchantments)),
                 layout.sliceX(1, 2), actionY, half));
@@ -187,7 +187,7 @@ public class ItemEditorScreen extends VanillaScreen {
             final int index = slot;
             int fieldX = x;
             EditBox field = new EditBox(this.font, fieldX, 0, LEVEL_FIELD, 16,
-                    Component.translatable("gui.merlinlib.editor.level"));
+                    Component.translatable("gui.merlintools.editor.level"));
             field.setMaxLength(10);
             field.setResponder(text -> onLevelTyped(index, text));
             this.levelFields.add(this.addRenderableWidget(field));
@@ -479,17 +479,17 @@ public class ItemEditorScreen extends VanillaScreen {
         VanillaUi.text(graphics, this.font, this.title, left + 20, layout.top() + 6, VanillaUi.TEXT, content - 20);
         VanillaUi.separator(graphics, left, layout.right(), layout.top() + 20);
 
-        VanillaUi.text(graphics, this.font, Component.translatable("gui.merlinlib.editor.name"),
+        VanillaUi.text(graphics, this.font, Component.translatable("gui.merlintools.editor.name"),
                 left, this.nameLabelY, VanillaUi.TEXT_HINT, content);
         if (showsDamageRow()) {
-            VanillaUi.text(graphics, this.font, Component.translatable("gui.merlinlib.editor.damage"),
+            VanillaUi.text(graphics, this.font, Component.translatable("gui.merlintools.editor.damage"),
                     left, this.damageLabelY, VanillaUi.TEXT_HINT, content);
         }
-        VanillaUi.text(graphics, this.font, Component.translatable("gui.merlinlib.editor.enchants"),
+        VanillaUi.text(graphics, this.font, Component.translatable("gui.merlintools.editor.enchants"),
                 left, this.listLabelY, VanillaUi.TEXT_HINT, content);
 
         if (this.rows.isEmpty()) {
-            VanillaUi.text(graphics, this.font, Component.translatable("gui.merlinlib.editor.no_enchants"),
+            VanillaUi.text(graphics, this.font, Component.translatable("gui.merlintools.editor.no_enchants"),
                     left + 4, this.list.y() + 6, VanillaUi.TEXT_HINT,
                     this.list.rowWidth() - rowControlsWidth() - 8);
         }

@@ -15,7 +15,7 @@ public class DeleteEnchantsConfirmScreen extends VanillaScreen {
     private final Runnable onConfirm;
 
     public DeleteEnchantsConfirmScreen(Screen parent, Runnable onConfirm) {
-        super(Component.translatable("gui.merlinlib.confirm.title"));
+        super(Component.translatable("gui.merlintools.confirm.title"));
         this.parent = parent;
         this.onConfirm = onConfirm;
     }
@@ -27,7 +27,7 @@ public class DeleteEnchantsConfirmScreen extends VanillaScreen {
 
     @Override
     protected int contentWidth() {
-        List<Component> labels = List.of(this.title, Component.translatable("gui.merlinlib.confirm.warning"));
+        List<Component> labels = List.of(this.title, Component.translatable("gui.merlintools.confirm.warning"));
         return Math.max(MIN_CONTENT_WIDTH, VanillaUi.labelWidth(this.font, labels) + VanillaUi.PADDING);
     }
 
@@ -41,7 +41,7 @@ public class DeleteEnchantsConfirmScreen extends VanillaScreen {
         layout.gap(12 + 4 + 12 + 10);
         int y = layout.row(VanillaUi.WIDGET_HEIGHT);
         int half = layout.sliceWidth(2);
-        this.addRenderableWidget(VanillaUi.button(Component.translatable("gui.merlinlib.confirm.delete"),
+        this.addRenderableWidget(VanillaUi.button(Component.translatable("gui.merlintools.confirm.delete"),
                 button -> {
                     this.onConfirm.run();
                     this.onClose();
@@ -57,7 +57,7 @@ public class DeleteEnchantsConfirmScreen extends VanillaScreen {
         int left = layout.left();
         int content = layout.contentWidth();
         VanillaUi.text(graphics, this.font, this.title, left, layout.top(), VanillaUi.TEXT_ERROR, content);
-        VanillaUi.text(graphics, this.font, Component.translatable("gui.merlinlib.confirm.warning"),
+        VanillaUi.text(graphics, this.font, Component.translatable("gui.merlintools.confirm.warning"),
                 left, layout.top() + 16, VanillaUi.TEXT, content);
         VanillaUi.separator(graphics, left, layout.right(), layout.top() + 32);
     }

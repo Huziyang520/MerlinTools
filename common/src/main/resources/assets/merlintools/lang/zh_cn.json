@@ -36,7 +36,6 @@
   "gui.merlintools.macro.untitled": "未命名宏",
   "gui.merlintools.select.add": "添加",
   "gui.merlintools.select.empty": "无匹配结果",
-  "gui.merlintools.select.hint": "列表在打开本界面时才加载，平时不占用资源。",
   "gui.merlintools.select.search": "搜索",
   "gui.merlintools.select.title": "选择附魔",
   "item.merlintools.health_editor": "血量编辑器",

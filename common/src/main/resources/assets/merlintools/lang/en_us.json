@@ -36,7 +36,6 @@
   "gui.merlintools.macro.untitled": "Untitled macro",
   "gui.merlintools.select.add": "Add",
   "gui.merlintools.select.empty": "No matches",
-  "gui.merlintools.select.hint": "The list is built while this screen is open, so it costs nothing the rest of the time.",
   "gui.merlintools.select.search": "Search",
   "gui.merlintools.select.title": "Choose an enchantment",
   "item.merlintools.health_editor": "Health Editor",

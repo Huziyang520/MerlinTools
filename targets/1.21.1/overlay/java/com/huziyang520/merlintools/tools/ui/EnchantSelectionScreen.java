@@ -42,7 +42,6 @@ public class EnchantSelectionScreen extends VanillaScreen {
     private ScrollArea list;
     private int titleY;
     private int searchLabelY;
-    private int hintY;
 
     public EnchantSelectionScreen(Screen parent, Consumer<EnchantmentLevel> onPick, ItemStack target) {
         super(Component.translatable("gui.merlintools.select.title"));
@@ -70,13 +69,13 @@ public class EnchantSelectionScreen extends VanillaScreen {
         return Math.min(12 + 4
                 + LABEL + VanillaUi.WIDGET_HEIGHT + 6
                 + visibleRows() * ROW_HEIGHT + 6
-                + 10 + 6
+                + 6
                 + VanillaUi.WIDGET_HEIGHT,
                 contentHeightLimit());
     }
 
     private int visibleRows() {
-        int fixed = 12 + 4 + LABEL + VanillaUi.WIDGET_HEIGHT + 6 + 6 + 10 + 6 + VanillaUi.WIDGET_HEIGHT;
+        int fixed = 12 + 4 + LABEL + VanillaUi.WIDGET_HEIGHT + 6 + 6 + 6 + VanillaUi.WIDGET_HEIGHT;
         return VanillaUi.clamp((contentHeightLimit() - fixed) / ROW_HEIGHT, MIN_ROWS, MAX_ROWS);
     }
 
@@ -105,8 +104,6 @@ public class EnchantSelectionScreen extends VanillaScreen {
         this.list = new ScrollArea(left, listY, content, visibleRows() * ROW_HEIGHT, ROW_HEIGHT);
         this.list.setContentHeight(this.filtered.size() * ROW_HEIGHT);
         layout.gap(6);
-        this.hintY = layout.cursor();
-        layout.gap(10 + 6);
         int bottom = layout.row(VanillaUi.WIDGET_HEIGHT);
         this.addRenderableWidget(VanillaUi.button(Component.translatable("gui.cancel"), button -> this.onClose(),
                 layout.sliceX(1, 2), bottom, layout.sliceWidth(2)));
@@ -285,7 +282,5 @@ public class EnchantSelectionScreen extends VanillaScreen {
         }
 
         this.list.render(graphics);
-        VanillaUi.text(graphics, this.font, Component.translatable("gui.merlintools.select.hint"),
-                left, this.hintY, VanillaUi.TEXT_HINT, content);
     }
 }

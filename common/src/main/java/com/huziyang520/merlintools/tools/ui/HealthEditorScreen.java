@@ -32,7 +32,7 @@ public class HealthEditorScreen extends VanillaScreen {
     private boolean valid = true;
 
     public HealthEditorScreen(Screen parent, LivingEntity target) {
-        super(Component.translatable("gui.merlinlib.health.title"));
+        super(Component.translatable("gui.merlintools.health.title"));
         this.parent = parent;
         this.target = target;
     }
@@ -46,9 +46,9 @@ public class HealthEditorScreen extends VanillaScreen {
     protected int contentWidth() {
         return Math.max(MIN_CONTENT_WIDTH, Math.max(
                 VanillaUi.labelWidth(this.font, java.util.List.of(
-                        Component.translatable("gui.merlinlib.health.hint"),
-                        Component.translatable("gui.merlinlib.health.limit"),
-                        Component.translatable("gui.merlinlib.health.invalid"))),
+                        Component.translatable("gui.merlintools.health.hint"),
+                        Component.translatable("gui.merlintools.health.limit"),
+                        Component.translatable("gui.merlintools.health.invalid"))),
                 FIELD_WIDTH + Math.max(this.font.width("999999"), this.font.width("0")) + 8));
     }
 
@@ -69,7 +69,7 @@ public class HealthEditorScreen extends VanillaScreen {
         this.currentLabelY = layout.cursor() + 6;
         int currentY = layout.row(VanillaUi.WIDGET_HEIGHT);
         this.currentBox = VanillaUi.field(this.font, fieldX, currentY, FIELD_WIDTH,
-                Component.translatable("gui.merlinlib.health.current"),
+                Component.translatable("gui.merlintools.health.current"),
                 Integer.toString(Math.round(this.target.getHealth())), 10);
         this.currentBox.setResponder(text -> validate());
         this.addRenderableWidget(this.currentBox);
@@ -77,7 +77,7 @@ public class HealthEditorScreen extends VanillaScreen {
         this.maxLabelY = layout.cursor() + 6;
         int maxY = layout.row(VanillaUi.WIDGET_HEIGHT);
         this.maxBox = VanillaUi.field(this.font, fieldX, maxY, FIELD_WIDTH,
-                Component.translatable("gui.merlinlib.health.max"),
+                Component.translatable("gui.merlintools.health.max"),
                 Integer.toString(Math.round(this.target.getMaxHealth())), 10);
         this.maxBox.setResponder(text -> validate());
         this.addRenderableWidget(this.maxBox);
@@ -87,7 +87,7 @@ public class HealthEditorScreen extends VanillaScreen {
         layout.gap(10 + 10 + 10);
         int bottom = layout.row(VanillaUi.WIDGET_HEIGHT);
         int half = layout.sliceWidth(2);
-        this.confirm = this.addRenderableWidget(VanillaUi.button(Component.translatable("gui.merlinlib.health.confirm"),
+        this.confirm = this.addRenderableWidget(VanillaUi.button(Component.translatable("gui.merlintools.health.confirm"),
                 button -> this.send(), left, bottom, half));
         this.addRenderableWidget(VanillaUi.button(Component.translatable("gui.cancel"), button -> this.onClose(),
                 layout.sliceX(1, 2), bottom, half));
@@ -155,23 +155,23 @@ public class HealthEditorScreen extends VanillaScreen {
         int content = layout.contentWidth();
         VanillaUi.text(graphics, this.font, this.title, left, layout.top(), VanillaUi.TEXT, content);
         VanillaUi.text(graphics, this.font,
-                Component.translatable("gui.merlinlib.health.target", this.target.getName().getString()),
+                Component.translatable("gui.merlintools.health.target", this.target.getName().getString()),
                 left, layout.top() + 12, VanillaUi.TEXT_HINT, content);
         VanillaUi.separator(graphics, left, layout.right(), layout.top() + 24);
 
-        VanillaUi.text(graphics, this.font, Component.translatable("gui.merlinlib.health.current"),
+        VanillaUi.text(graphics, this.font, Component.translatable("gui.merlintools.health.current"),
                 left, this.currentLabelY, VanillaUi.TEXT_HINT, content);
-        VanillaUi.text(graphics, this.font, Component.translatable("gui.merlinlib.health.max"),
+        VanillaUi.text(graphics, this.font, Component.translatable("gui.merlintools.health.max"),
                 left, this.maxLabelY, VanillaUi.TEXT_HINT, content);
 
         VanillaUi.text(graphics, this.font,
-                Component.translatable("gui.merlinlib.health.limit", Integer.MAX_VALUE),
+                Component.translatable("gui.merlintools.health.limit", Integer.MAX_VALUE),
                 left, this.hintY, VanillaUi.TEXT_HINT, content);
-        VanillaUi.text(graphics, this.font, Component.translatable("gui.merlinlib.health.hint"),
+        VanillaUi.text(graphics, this.font, Component.translatable("gui.merlintools.health.hint"),
                 left, this.errorY, VanillaUi.TEXT_HINT, content);
 
         if (!this.valid) {
-            VanillaUi.text(graphics, this.font, Component.translatable("gui.merlinlib.health.invalid"),
+            VanillaUi.text(graphics, this.font, Component.translatable("gui.merlintools.health.invalid"),
                     left, this.errorY + 10, VanillaUi.TEXT_ERROR, content);
         }
 

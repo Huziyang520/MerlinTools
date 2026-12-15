@@ -45,10 +45,9 @@ public class EnchantSelectionScreen extends VanillaScreen {
     private ScrollArea list;
     private int titleY;
     private int searchLabelY;
-    private int hintY;
 
     public EnchantSelectionScreen(Screen parent, Consumer<EnchantmentLevel> onPick, ItemStack target) {
-        super(Component.translatable("gui.merlinlib.select.title"));
+        super(Component.translatable("gui.merlintools.select.title"));
         this.parent = parent;
         this.onPick = onPick;
         this.target = target;
@@ -64,7 +63,7 @@ public class EnchantSelectionScreen extends VanillaScreen {
     @Override
     protected int contentWidth() {
         Font font = this.font;
-        int widest = Math.max(font.width(this.title), font.width(Component.translatable("gui.merlinlib.select.search")));
+        int widest = Math.max(font.width(this.title), font.width(Component.translatable("gui.merlintools.select.search")));
         return Math.max(MIN_CONTENT_WIDTH, Math.max(widest + 8, 150 + ADD_WIDTH));
     }
 
@@ -73,13 +72,13 @@ public class EnchantSelectionScreen extends VanillaScreen {
         return Math.min(12 + 4
                 + LABEL + VanillaUi.WIDGET_HEIGHT + 6
                 + visibleRows() * ROW_HEIGHT + 6
-                + 10 + 6
+                + 6
                 + VanillaUi.WIDGET_HEIGHT,
                 contentHeightLimit());
     }
 
     private int visibleRows() {
-        int fixed = 12 + 4 + LABEL + VanillaUi.WIDGET_HEIGHT + 6 + 6 + 10 + 6 + VanillaUi.WIDGET_HEIGHT;
+        int fixed = 12 + 4 + LABEL + VanillaUi.WIDGET_HEIGHT + 6 + 6 + 6 + VanillaUi.WIDGET_HEIGHT;
         return VanillaUi.clamp((contentHeightLimit() - fixed) / ROW_HEIGHT, MIN_ROWS, MAX_ROWS);
     }
 
@@ -93,7 +92,7 @@ public class EnchantSelectionScreen extends VanillaScreen {
         layout.gap(LABEL);
         int searchY = layout.row(VanillaUi.WIDGET_HEIGHT);
         this.search = VanillaUi.field(this.font, left, searchY, content,
-                Component.translatable("gui.merlinlib.select.search"),
+                Component.translatable("gui.merlintools.select.search"),
                 this.search == null ? "" : this.search.getValue(), 64);
         this.search.setResponder(text -> {
             refilter();
@@ -108,8 +107,6 @@ public class EnchantSelectionScreen extends VanillaScreen {
         this.list = new ScrollArea(left, listY, content, visibleRows() * ROW_HEIGHT, ROW_HEIGHT);
         this.list.setContentHeight(this.filtered.size() * ROW_HEIGHT);
         layout.gap(6);
-        this.hintY = layout.cursor();
-        layout.gap(10 + 6);
         int bottom = layout.row(VanillaUi.WIDGET_HEIGHT);
 
         this.addRenderableWidget(VanillaUi.button(Component.translatable("gui.cancel"), button -> this.onClose(),
@@ -119,7 +116,7 @@ public class EnchantSelectionScreen extends VanillaScreen {
         for (int slot = 0; slot < visibleRows(); slot++) {
             final int index = slot;
             this.rowButtons.add(this.addRenderableWidget(VanillaUi.rowButton(
-                    Component.translatable("gui.merlinlib.select.add"),
+                    Component.translatable("gui.merlintools.select.add"),
                     button -> pick(index), this.list.x() + this.list.rowWidth() - ADD_WIDTH, 0,
                     ADD_WIDTH, ADD_HEIGHT)));
         }
@@ -255,11 +252,11 @@ public class EnchantSelectionScreen extends VanillaScreen {
         int content = layout.contentWidth();
         VanillaUi.text(graphics, this.font, this.title, left, this.titleY, VanillaUi.TEXT, content);
         VanillaUi.separator(graphics, left, layout.right(), this.titleY + 12);
-        VanillaUi.text(graphics, this.font, Component.translatable("gui.merlinlib.select.search"),
+        VanillaUi.text(graphics, this.font, Component.translatable("gui.merlintools.select.search"),
                 left, this.searchLabelY, VanillaUi.TEXT_HINT, content);
 
         if (this.filtered.isEmpty()) {
-            Component empty = Component.translatable("gui.merlinlib.select.empty");
+            Component empty = Component.translatable("gui.merlintools.select.empty");
             VanillaUi.text(graphics, this.font, empty,
                     left + Math.max(4, (content - this.font.width(empty)) / 2), this.list.y() + 12,
                     VanillaUi.TEXT_HINT, content - 8);
@@ -280,7 +277,5 @@ public class EnchantSelectionScreen extends VanillaScreen {
         if (this.list.render(graphics, mouseX, mouseY)) {
             layoutRows();
         }
-        VanillaUi.text(graphics, this.font, Component.translatable("gui.merlinlib.select.hint"),
-                left, this.hintY, VanillaUi.TEXT_HINT, content);
     }
 }
