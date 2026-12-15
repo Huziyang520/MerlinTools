@@ -217,7 +217,7 @@ public class ItemEditorScreen extends VanillaScreen {
             EditBox field = this.levelFields.get(slot);
             field.setY(y);
             field.setHeight(16);
-            field.visible = visible;
+            field.setVisible(visible);
             field.active = visible;
             if (visible) {
                 String level = Integer.toString(currentEnchantments().getLevel(this.rows.get(index)));
@@ -230,7 +230,7 @@ public class ItemEditorScreen extends VanillaScreen {
             for (int column = 0; column < 3; column++) {
                 Button button = this.rowButtons.get(slot * 3 + column);
                 button.setY(rowY + (LIST_ROW - VanillaUi.STEP_BUTTON) / 2);
-                button.visible = visible;
+                button.setVisible(visible);
                 button.active = visible;
             }
         }
@@ -429,7 +429,7 @@ public class ItemEditorScreen extends VanillaScreen {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-        if (scrollY != 0.0D && this.damageBox != null && this.damageBox.visible
+        if (scrollY != 0.0D && this.damageBox != null && this.damageBox.isVisible()
                 && !Minecraft.getInstance().hasShiftDown()
                 && this.damageBox.isMouseOver(mouseX, mouseY)) {
             int step = Minecraft.getInstance().hasControlDown()

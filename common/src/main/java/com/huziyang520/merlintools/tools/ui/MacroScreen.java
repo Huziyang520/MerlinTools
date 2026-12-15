@@ -178,7 +178,7 @@ public class MacroScreen extends VanillaScreen {
             boolean visible = firstRow + slot < this.macros.size();
             Button button = this.deleteButtons.get(slot);
             button.setY(this.list.y() + slot * ROW_HEIGHT + 1);
-            button.visible = visible;
+            button.setVisible(visible);
             button.active = visible;
         }
     }
@@ -381,7 +381,7 @@ public class MacroScreen extends VanillaScreen {
 
     private boolean overDeleteButton(double mouseX, double mouseY) {
         for (Button button : this.deleteButtons) {
-            if (button.visible && button.isMouseOver(mouseX, mouseY)) {
+            if (button.isVisible() && button.isMouseOver(mouseX, mouseY)) {
                 return true;
             }
         }

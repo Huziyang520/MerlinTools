@@ -1,8 +1,8 @@
 package com.huziyang520.merlintools.config;
 
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
 import com.huziyang520.merlintools.Constants;
-import net.neoforged.fml.config.ModConfig;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 
 public final class FcapConfigs {
     private static final ModConfig.Type SHARED_TYPE = resolveSharedType();

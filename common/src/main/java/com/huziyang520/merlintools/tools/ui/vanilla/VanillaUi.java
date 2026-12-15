@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import java.util.List;
@@ -99,7 +99,7 @@ public final class VanillaUi {
     }
 
     public static void slot(GuiGraphicsExtractor graphics, int x, int y) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_SPRITE, x, y, 18, 18);
+        graphics.blitSprite(GuiPipeline.TEXTURED, SLOT_SPRITE, x, y, 18, 18);
     }
 
     public static void scroller(GuiGraphicsExtractor graphics, int x, int y, int height,
@@ -146,7 +146,7 @@ public final class VanillaUi {
     public static List<String> wrap(Font font, String text, int maxWidth) {
         List<String> lines = new ArrayList<>();
         for (FormattedText part : font.splitIgnoringLanguage(Component.literal(text), Math.max(24, maxWidth))) {
-            lines.add(part.getString());
+            lines.add(part.getString(Integer.MAX_VALUE));
         }
         if (lines.isEmpty()) {
             lines.add("");

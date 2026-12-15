@@ -132,7 +132,7 @@ public class EnchantSelectionScreen extends VanillaScreen {
             boolean visible = firstRow + slot < this.filtered.size();
             Button button = this.rowButtons.get(slot);
             button.setY(VanillaUi.rowButtonY(this.list.y() + slot * ROW_HEIGHT, ADD_HEIGHT));
-            button.visible = visible;
+            button.setVisible(visible);
             button.active = visible;
         }
     }

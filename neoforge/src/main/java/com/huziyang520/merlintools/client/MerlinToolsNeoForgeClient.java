@@ -11,6 +11,7 @@ import com.huziyang520.merlintools.tools.ui.ConfigScreens;
 import com.huziyang520.merlintools.tools.ui.MerlinScreens;
 import com.huziyang520.merlintools.tools.ui.MerlinUi;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
 import net.minecraft.commands.Commands;
 import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
@@ -99,7 +100,7 @@ public class MerlinToolsNeoForgeClient {
 
     private void onRegisterGuiLayers(RegisterGuiLayersEvent event) {
         event.registerAboveAll(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "combat_overlay"),
-                CombatFeedback.instance()::render);
+                graphics -> CombatFeedback.instance().render(graphics, Minecraft.getInstance().getDeltaTracker()));
         CombatFeedback.announce();
     }
 
