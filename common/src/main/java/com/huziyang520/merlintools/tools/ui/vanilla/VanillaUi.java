@@ -49,12 +49,7 @@ public final class VanillaUi {
         if (width <= 0 || height <= 0) {
             return;
         }
-        graphics.fill(x, y, x + width, y + height, PANEL_OUTLINE);
-        graphics.fill(x + 1, y + 1, x + width - 1, y + height - 1, PANEL_BODY);
-        graphics.fill(x + 1, y + 1, x + width - 1, y + 2, PANEL_HIGHLIGHT);
-        graphics.fill(x + 1, y + 1, x + 2, y + height - 1, PANEL_HIGHLIGHT);
-        graphics.fill(x + 1, y + height - 2, x + width - 1, y + height - 1, PANEL_SHADOW);
-        graphics.fill(x + width - 2, y + 1, x + width - 1, y + height - 1, PANEL_SHADOW);
+        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, PANEL_SPRITE, x, y, width, height);
     }
 
     public static void roundedRect(GuiGraphicsExtractor graphics, int x, int y, int width, int height, int color) {
