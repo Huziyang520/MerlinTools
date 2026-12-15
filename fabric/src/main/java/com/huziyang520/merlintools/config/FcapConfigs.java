@@ -16,7 +16,7 @@ public final class FcapConfigs {
         try {
             return ModConfig.Type.valueOf("COMMON");
         } catch (IllegalArgumentException removedOnThisLoader) {
-            return ModConfig.Type.valueOf("SERVER");
+            return ModConfig.Type.valueOf("LOCAL");
         }
     }
 
