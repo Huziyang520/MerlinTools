@@ -44,12 +44,43 @@ public final class VanillaUi {
     }
 
     public static void panel(GuiGraphics graphics, int x, int y, int width, int height) {
-        roundedRect(graphics, x, y, width, height, PANEL_OUTLINE);
-        roundedRect(graphics, x + 1, y + 1, width - 2, height - 2, PANEL_BODY);
-        graphics.fill(x + 2, y + 1, x + width - 2, y + 2, PANEL_HIGHLIGHT);
-        graphics.fill(x + 1, y + 2, x + 2, y + height - 2, PANEL_HIGHLIGHT);
-        graphics.fill(x + 2, y + height - 2, x + width - 2, y + height - 1, PANEL_SHADOW);
-        graphics.fill(x + width - 2, y + 2, x + width - 1, y + height - 2, PANEL_SHADOW);
+        if (width <= 0 || height <= 0) {
+            return;
+        }
+        if (width < 8 || height < 8) {
+            graphics.fill(x, y, x + width, y + height, PANEL_OUTLINE);
+            if (width > 2 && height > 2) {
+                graphics.fill(x + 1, y + 1, x + width - 1, y + height - 1, PANEL_BODY);
+            }
+            return;
+        }
+        int left = x;
+        int top = y;
+        int right = x + width - 1;
+        int bottom = y + height - 1;
+        graphics.fill(right - 2, top + 2, right - 1, top + 3, PANEL_BODY);
+        graphics.fill(left + 4, top + 3, right - 2, top + 4, PANEL_BODY);
+        graphics.fill(left + 3, top + 4, right - 2, bottom - 3, PANEL_BODY);
+        graphics.fill(left + 3, bottom - 3, right - 3, bottom - 2, PANEL_BODY);
+        graphics.fill(left + 2, bottom - 2, left + 3, bottom - 1, PANEL_BODY);
+        graphics.fill(left + 2, top + 1, right - 2, top + 2, PANEL_HIGHLIGHT);
+        graphics.fill(left + 1, top + 2, right - 2, top + 3, PANEL_HIGHLIGHT);
+        graphics.fill(left + 1, top + 3, left + 4, top + 4, PANEL_HIGHLIGHT);
+        graphics.fill(left + 1, top + 4, left + 3, bottom - 2, PANEL_HIGHLIGHT);
+        graphics.fill(right - 2, top + 3, right, bottom - 3, PANEL_SHADOW);
+        graphics.fill(right - 3, bottom - 3, right, bottom - 2, PANEL_SHADOW);
+        graphics.fill(left + 3, bottom - 2, right, bottom - 1, PANEL_SHADOW);
+        graphics.fill(left + 3, bottom - 1, right - 1, bottom, PANEL_SHADOW);
+        graphics.fill(left + 2, top, right - 2, top + 1, PANEL_OUTLINE);
+        graphics.fill(left + 1, top + 1, left + 2, top + 2, PANEL_OUTLINE);
+        graphics.fill(right - 2, top + 1, right - 1, top + 2, PANEL_OUTLINE);
+        graphics.fill(left, top + 2, left + 1, bottom - 2, PANEL_OUTLINE);
+        graphics.fill(right - 1, top + 2, right, top + 3, PANEL_OUTLINE);
+        graphics.fill(right, top + 3, right + 1, bottom - 1, PANEL_OUTLINE);
+        graphics.fill(left + 1, bottom - 2, left + 2, bottom - 1, PANEL_OUTLINE);
+        graphics.fill(left + 2, bottom - 1, left + 3, bottom, PANEL_OUTLINE);
+        graphics.fill(left + 3, bottom, right - 1, bottom + 1, PANEL_OUTLINE);
+        graphics.fill(right - 1, bottom - 1, right, bottom, PANEL_OUTLINE);
     }
 
     public static void roundedRect(GuiGraphics graphics, int x, int y, int width, int height, int color) {
