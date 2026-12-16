@@ -91,3 +91,17 @@ CC0 1.0 Universal — do whatever you want with it. Copyright (c) 2026 Huziyang5
 ### 📜 许可证
 
 本项目以 CC0 1.0 协议开源，可自由使用。Copyright (c) 2026 Huziyang520.
+
+---
+
+> ## **MerlinTools**
+>
+> 🧩 **Prerequisites:** Fabric API; Forge Config API Port (Fabric); Neo Configuration Screen Port (Forge)
+>
+> 🗂️ **Repository:** [Huziyang520/MerlinTools](https://github.com/Huziyang520/MerlinTools)
+>
+> 🐛 **Issues:** [GitHub Issues](https://github.com/Huziyang520/MerlinTools/issues)
+>
+> 💬 **Backup feedback:** [issue.mengcai.online](https://issue.mengcai.online/)
+>
+> 👤 **Author:** Huziyang520
