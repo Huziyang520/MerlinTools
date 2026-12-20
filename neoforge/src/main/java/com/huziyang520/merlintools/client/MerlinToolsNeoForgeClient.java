@@ -21,7 +21,6 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
@@ -43,7 +42,7 @@ public class MerlinToolsNeoForgeClient {
 
     public MerlinToolsNeoForgeClient(IEventBus modBus) {
         modBus.addListener(this::onRegisterKeyMappings);
-        modBus.addListener(this::onRegisterGuiLayers);
+        HudLayers.register(modBus);
         modBus.addListener(this::onRegisterClientPayloads);
         NeoForge.EVENT_BUS.addListener(this::onClientTick);
         NeoForge.EVENT_BUS.addListener(this::onRegisterClientCommands);
@@ -96,12 +95,6 @@ public class MerlinToolsNeoForgeClient {
     private void onRegisterClientPayloads(
             net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent event) {
         event.register(DamageFeedbackPayload.TYPE, (payload, context) -> DamageFeedbackSink.handle(payload));
-    }
-
-    private void onRegisterGuiLayers(RegisterGuiLayersEvent event) {
-        event.registerAboveAll(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "combat_overlay"),
-                graphics -> CombatFeedback.instance().render(graphics, Minecraft.getInstance().getDeltaTracker()));
-        CombatFeedback.announce();
     }
 
     private void onClientTick(ClientTickEvent.Post event) {
